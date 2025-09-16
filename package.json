@@ -1,0 +1,68 @@
+{
+  "name": "ai-image-search",
+  "version": "1.0.0",
+  "description": "A modern, dark-themed AI image generation interface with multiple API providers. Features a Google Gemini-inspired centered search bar with neon UI effects.",
+  "main": "index.html",
+  "homepage": "https://yourusername.github.io/ai-image-search",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ai-image-search.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/ai-image-search/issues"
+  },
+  "keywords": [
+    "ai",
+    "artificial-intelligence",
+    "image-generation",
+    "text-to-image",
+    "hugging-face",
+    "cloudflare-workers",
+    "ai-horde",
+    "deepai",
+    "flux-model",
+    "stable-diffusion",
+    "dark-theme",
+    "neon-ui",
+    "cyberpunk",
+    "gemini-interface",
+    "responsive-design",
+    "vanilla-javascript",
+    "free-api",
+    "no-backend",
+    "client-side"
+  ],
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve . --single",
+    "dev": "npx live-server --port=8000",
+    "build": "echo 'Static site - no build needed'",
+    "test": "echo 'No tests specified'"
+  },
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "url": "https://github.com/yourusername"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ],
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "dependencies": {},
+  "files": [
+    "index.html",
+    "style.css", 
+    "app.js",
+    "README.md"
+  ]
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Search - Powered by Multiple APIs</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with Settings -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <div class="logo-glow"></div>
+                        <span class="logo-text">AI Image Search</span>
+                    </div>
+                </div>
+                <button class="settings-btn" id="settingsBtn" title="API Settings">
+                    <div class="settings-icon"></div>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Centered Search Interface -->
+            <div class="search-section" id="searchSection">
+                <div class="search-container">
+                    <h1 class="search-title">
+                        <span class="neon-text">Create Stunning Images</span>
+                    </h1>
+                    <p class="search-subtitle">
+                        Describe your vision and let AI bring it to life
+                    </p>
+                    
+                    <!-- Main Search Bar -->
+                    <div class="search-bar-container">
+                        <div class="search-input-wrapper">
+                            <input 
+                                type="text" 
+                                class="search-input" 
+                                id="searchInput"
+                                placeholder="A cyberpunk cityscape with neon lights..."
+                                autocomplete="off"
+                                spellcheck="false"
+                            >
+                            <button class="search-btn" id="searchBtn" aria-label="Generate Image">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Example Prompts -->
+                    <div class="example-prompts" id="examplePrompts">
+                        <div class="example-btn" data-prompt="A futuristic cityscape with neon lights">Cyberpunk City</div>
+                        <div class="example-btn" data-prompt="Digital art of a glowing forest with electric trees">Neon Forest</div>
+                        <div class="example-btn" data-prompt="Abstract geometric patterns with bright colors">Abstract Art</div>
+                        <div class="example-btn" data-prompt="Space station with aurora borealis">Space Station</div>
+                    </div>
+
+                    <!-- Loading Animation -->
+                    <div class="loading-container hidden" id="loadingContainer">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text" id="loadingText">Generating your image...</div>
+                        <div class="loading-progress">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results Container -->
+                    <div class="results-container" id="resultsContainer"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal hidden" id="settingsModal">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>API Settings</h2>
+                    <button class="close-btn" id="closeBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="settings-description">Configure your preferred AI image generation API</p>
+                    
+                    <form id="settingsForm">
+                        <div class="form-group">
+                            <label for="apiProvider">API Provider:</label>
+                            <select id="apiProvider" name="apiProvider">
+                                <option value="huggingface">Hugging Face FLUX.1 (Recommended - Free)</option>
+                                <option value="cloudflare">Cloudflare Workers AI (10k/day free)</option>
+                                <option value="aihorde">AI Horde (Anonymous - Free)</option>
+                                <option value="deepai">DeepAI (Fallback)</option>
+                            </select>
+                        </div>
+
+                        <div id="credentialFields">
+                            <!-- Dynamic credential fields will be inserted here -->
+                        </div>
+
+                        <div class="api-info" id="apiInfo">
+                            <!-- API information will be displayed here -->
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="testApiBtn">Test Connection</button>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </div>
+                    </form>
+
+                    <div class="api-status" id="apiStatus"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
